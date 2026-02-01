@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URGENT: A Matter of National Importance for Bubu 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #ffeef8 0%, #fff0f5 50%, #ffe4ec 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hearts-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float-up 6s ease-in infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            text-align: center;
+            max-width: 550px;
+            width: 90%;
+            position: relative;
+            z-index: 1;
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            }
+            50% {
+                box-shadow: 0 20px 80px rgba(255, 105, 180, 0.5);
+            }
+        }
+
+        .question-number {
+            font-size: 14px;
+            color: #e91e63;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        h1 {
+            color: #e91e63;
+            font-size: 26px;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .emoji {
+            font-size: 80px;
+            margin-bottom: 20px;
+            display: block;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        @keyframes cry {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff6b9d, #e91e63);
+            color: white;
+            box-shadow: 0 4px 15px rgba(233, 30, 99, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(233, 30, 99, 0.6);
+        }
+
+        .btn-no {
+            background: #f5f5f5;
+            color: #999;
+            position: relative;
+            transition: all 0.05s ease;
+        }
+
+        .btn-no:hover {
+            background: #eee;
+        }
+
+        .btn-no.terrified {
+            animation: vibrate 0.1s infinite;
+        }
+
+        @keyframes vibrate {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-2px) rotate(-1deg); }
+            75% { transform: translateX(2px) rotate(1deg); }
+        }
+
+        .btn-no.tiny {
+            font-size: 6px !important;
+            padding: 2px 4px !important;
+            opacity: 0.3;
+        }
+
+        .btn-no.ghost {
+            opacity: 0.1;
+            pointer-events: none;
+        }
+
+        .btn-mega-yes {
+            background: linear-gradient(45deg, #ff6b9d, #e91e63, #ff1744);
+            color: white;
+            font-size: 24px;
+            padding: 25px 50px;
+            animation: pulse-button 0.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse-button {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .final-message {
+            display: none;
+        }
+
+        .final-message h1 {
+            font-size: 32px;
+            color: #e91e63;
+            margin-bottom: 20px;
+        }
+
+        .final-message p {
+            font-size: 20px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .heart-explosion {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        .exploding-heart {
+            position: absolute;
+            font-size: 30px;
+            animation: explode 1.5s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1.5) rotate(360deg) translateY(-300px);
+                opacity: 0;
+            }
+        }
+
+        .subtitle {
+            color: #999;
+            font-size: 14px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #ffe4ec;
+            border-radius: 3px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(45deg, #ff6b9d, #e91e63);
+            border-radius: 3px;
+            transition: width 0.5s ease;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .rejection-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-size: 14px;
+            z-index: 50;
+            display: none;
+        }
+
+        .sad-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 200;
+            flex-direction: column;
+        }
+
+        .sad-overlay .emoji {
+            font-size: 150px;
+            animation: cry 0.5s ease-in-out infinite;
+        }
+
+        .sad-overlay p {
+            color: white;
+            font-size: 24px;
+            margin-top: 20px;
+        }
+
+        .guilt-trip {
+            font-size: 12px;
+            color: #e91e63;
+            margin-top: 15px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .growing-yes {
+            transition: all 0.3s ease;
+        }
+
+        .dramatic-text {
+            font-size: 12px;
+            color: #999;
+            margin-top: 5px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-bg" id="heartsBg"></div>
+
+    <div class="rejection-counter" id="rejectionCounter">
+        😢 Rejection attempts: <span id="rejectionCount">0</span>
+        <br><span id="rejectionMessage" style="font-size: 12px;"></span>
+    </div>
+
+    <div class="container" id="mainContainer">
+        <div class="progress-bar">
+            <div class="progress" id="progress" style="width: 0%"></div>
+        </div>
+
+        <!-- Question 1 -->
+        <div class="question" id="q1">
+            <span class="question-number">Very Important Survey™ - Question 1 of 5</span>
+            <span class="emoji">🕵️</span>
+            <h1>ATTENTION BUBU! This is a legally binding quiz. Do you agree to the terms and conditions?</h1>
+            <p class="dramatic-text">(Nobody reads these anyway)</p>
+            <div class="options">
+                <button class="btn btn-yes" onclick="nextQuestion(2)">I agree without reading 📜</button>
+                <button class="btn btn-no" id="no1" onmouseover="runAway(this)" style="font-size: 12px; padding: 8px 16px; opacity: 0.7;">Let me read them first...</button>
+            </div>
+            <p class="subtitle">(The terms: You must answer honestly and cutely)</p>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question hidden" id="q2">
+            <span class="question-number">Question 2 of 5 - Psychology Evaluation</span>
+            <span class="emoji">🧠</span>
+            <h1>Quick mental assessment: When you see food, do you think about sharing it with your boyfriend?</h1>
+            <div class="options">
+                <button class="btn btn-yes growing-yes" id="yes2" onclick="nextQuestion(3)">Yes, sharing is caring! 🍕</button>
+                <button class="btn btn-no" id="no2" onmouseover="shrinkAndGuilt(this, 'yes2')" onclick="nextQuestion(3)" style="font-size: 11px; padding: 6px 14px; opacity: 0.6;">My food is MY food 😤</button>
+            </div>
+            <p class="guilt-trip" id="guilt2">The "No" button is crying. Are you happy now? 😢</p>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question hidden" id="q3">
+            <span class="question-number">Question 3 of 5 - Critical Analysis</span>
+            <span class="emoji">🎭</span>
+            <h1>Scientific study: On a scale of "very cute" to "extremely cute", how would you rate yourself?</h1>
+            <div class="options">
+                <button class="btn btn-yes" onclick="nextQuestion(4)">Extremely cute, obviously 💅</button>
+                <button class="btn btn-yes" onclick="nextQuestion(4)">Beyond measurement cute ✨</button>
+                <button class="btn btn-no" id="no3" onmouseover="dramaticReaction(this)" onclick="nextQuestion(4)" style="font-size: 10px; padding: 5px 10px;">I'm not that cute...</button>
+            </div>
+            <p class="subtitle">(Wrong answer detected. Recalibrating...)</p>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question hidden" id="q4">
+            <span class="question-number">Question 4 of 5 - Compatibility Test</span>
+            <span class="emoji">🎮</span>
+            <h1>Hypothetically, if your boyfriend made you a whole website just to ask you something... would that be romantic or what?</h1>
+            <div class="options">
+                <button class="btn btn-yes" onclick="nextQuestion(5)">That's literally the sweetest thing ever 🥹</button>
+                <button class="btn btn-yes" onclick="nextQuestion(5)">He deserves a treat for this 🏆</button>
+                <button class="btn btn-no" id="no4" onmouseover="panicMode(this)">Meh, I've seen better 🙄</button>
+            </div>
+            <p class="dramatic-text">(No pressure btw, I definitely won't cry)</p>
+        </div>
+
+        <!-- Final Question -->
+        <div class="question hidden" id="q5">
+            <span class="question-number">🚨 FINAL BOSS LEVEL 🚨</span>
+            <span class="emoji" id="finalEmoji">💝</span>
+            <h1 id="finalQuestion">Okay Bubu, moment of truth...<br><br>Will you be my Valentine this year? 🥺👉👈</h1>
+            <div class="options" id="finalOptions">
+                <button class="btn btn-mega-yes" onclick="showFinalMessage()">YES! A THOUSAND TIMES YES! 💕</button>
+                <button class="btn btn-no" id="noFinal" onclick="fakeClick()">No 💔</button>
+            </div>
+            <p class="subtitle" id="finalSubtitle">(Choose wisely... or don't, you'll be back here anyway 😏)</p>
+        </div>
+
+        <!-- Final Message -->
+        <div class="final-message hidden" id="finalMessage">
+            <span class="emoji">🥰</span>
+            <h1>I KNEW IT! 🎉💕</h1>
+            <p>Plot twist: There was never really a "No" option 😏</p>
+            <p style="margin-top: 20px; font-size: 28px;">I love you, Bubu! ❤️</p>
+            <p style="margin-top: 15px; font-size: 16px; color: #999;">(You're stuck with me now, no refunds)</p>
+            <p style="margin-top: 30px; font-size: 20px; color: #e91e63;">Happy Valentine's Day! 💝</p>
+            <p style="margin-top: 20px; font-size: 14px; color: #999;">P.S. You owe me mass hugs for this website</p>
+        </div>
+    </div>
+
+    <!-- Sad Overlay for dramatic effect -->
+    <div class="sad-overlay" id="sadOverlay">
+        <span class="emoji">😭</span>
+        <p id="sadMessage">WHY WOULD YOU HOVER OVER THAT?!</p>
+        <p style="font-size: 16px; margin-top: 10px; color: #ccc;" id="sadSubtext">Click anywhere to continue...</p>
+    </div>
+
+    <div class="heart-explosion" id="heartExplosion"></div>
+
+    <script>
+        // Create floating hearts background
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsBg');
+            const hearts = ['💕', '💖', '💗', '💓', '💝', '❤️', '🩷'];
+
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heart.style.fontSize = (15 + Math.random() * 20) + 'px';
+                container.appendChild(heart);
+            }
+        }
+        createFloatingHearts();
+
+        // Rejection tracking
+        let rejectionAttempts = 0;
+        const rejectionMessages = [
+            "Really? 🥺",
+            "This is fine... 🔥",
+            "My heart is merely shattered 💔",
+            "I'm not crying, you're crying 😢",
+            "Do you hate puppies too?! 🐕",
+            "My therapist will hear about this",
+            "I'm telling your mom",
+            "The button is literally running away",
+            "WHY ARE YOU LIKE THIS",
+            "Okay now you're just being mean 😤"
+        ];
+
+        function updateRejectionCounter() {
+            rejectionAttempts++;
+            const counter = document.getElementById('rejectionCounter');
+            counter.style.display = 'block';
+            document.getElementById('rejectionCount').textContent = rejectionAttempts;
+            document.getElementById('rejectionMessage').textContent =
+                rejectionMessages[Math.min(rejectionAttempts - 1, rejectionMessages.length - 1)];
+        }
+
+        // Progress tracking
+        let currentQuestion = 1;
+        const totalQuestions = 5;
+
+        function updateProgress() {
+            const progress = ((currentQuestion - 1) / totalQuestions) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        function nextQuestion(num) {
+            document.getElementById('q' + currentQuestion).classList.add('hidden');
+            document.getElementById('q' + num).classList.remove('hidden');
+            currentQuestion = num;
+            updateProgress();
+        }
+
+        // No button escape behaviors - NOW IMPOSSIBLE TO CLICK
+        let escapeInterval = null;
+
+        function runAway(btn) {
+            updateRejectionCounter();
+            btn.classList.add('terrified');
+
+            // Constant erratic movement
+            const moveRandomly = () => {
+                const x = (Math.random() * 400 - 200);
+                const y = (Math.random() * 200 - 100);
+                btn.style.position = 'relative';
+                btn.style.left = x + 'px';
+                btn.style.top = y + 'px';
+                btn.style.transform = `rotate(${Math.random() * 360}deg) scale(${0.3 + Math.random() * 0.4})`;
+            };
+
+            moveRandomly();
+
+            // Keep moving every 80ms while hovering
+            if (escapeInterval) clearInterval(escapeInterval);
+            escapeInterval = setInterval(moveRandomly, 80);
+
+            const texts = ["Can't catch me! 🏃", "TOO SLOW!", "NOPE!", "TRY AGAIN!", "😜", "MISSED!", "HAHA!", "🏃💨"];
+            btn.textContent = texts[Math.floor(Math.random() * texts.length)];
+
+            btn.onmouseleave = () => {
+                clearInterval(escapeInterval);
+                escapeInterval = null;
+            };
+        }
+
+        function shrinkAndGuilt(btn, yesId) {
+            updateRejectionCounter();
+            const currentScale = parseFloat(btn.dataset.scale) || 1;
+            const newScale = Math.max(currentScale - 0.25, 0.05);
+            btn.dataset.scale = newScale;
+
+            // Shrink AND run away AND spin
+            const x = (Math.random() * 300 - 150);
+            const y = (Math.random() * 150 - 75);
+            btn.style.position = 'relative';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            btn.style.transform = `scale(${newScale}) rotate(${Math.random() * 720}deg)`;
+            btn.style.opacity = Math.max(newScale, 0.1);
+
+            // Make YES button grow AGGRESSIVELY
+            const yesBtn = document.getElementById(yesId);
+            const yesScale = parseFloat(yesBtn.dataset.scale) || 1;
+            yesBtn.dataset.scale = yesScale + 0.2;
+            yesBtn.style.transform = `scale(${yesScale + 0.2})`;
+            yesBtn.style.padding = `${20 + (yesScale * 5)}px ${40 + (yesScale * 10)}px`;
+
+            // Show guilt trip
+            document.getElementById('guilt2').style.opacity = '1';
+
+            const guiltyTexts = ["My food is MY food 😤", "WHY ARE YOU CHASING ME", "*screams*", "I'M DISAPPEARING", "..."];
+            const index = Math.min(Math.floor((1 - newScale) / 0.2), guiltyTexts.length - 1);
+            btn.textContent = guiltyTexts[index];
+
+            // After shrinking enough, become basically invisible
+            if (newScale <= 0.1) {
+                btn.classList.add('ghost');
+                btn.textContent = "";
+            }
+        }
+
+        let dramaticInterval = null;
+        function dramaticReaction(btn) {
+            updateRejectionCounter();
+
+            // Button panics and runs
+            btn.classList.add('terrified');
+            const runInCircles = () => {
+                btn.style.position = 'relative';
+                btn.style.left = (Math.random() * 300 - 150) + 'px';
+                btn.style.top = (Math.random() * 150 - 75) + 'px';
+                btn.style.transform = `rotate(${Math.random() * 720}deg) scale(${0.2 + Math.random() * 0.3})`;
+                btn.style.opacity = 0.3;
+            };
+
+            runInCircles();
+            if (dramaticInterval) clearInterval(dramaticInterval);
+            dramaticInterval = setInterval(runInCircles, 60);
+
+            btn.onmouseleave = () => {
+                clearInterval(dramaticInterval);
+                dramaticInterval = null;
+            };
+
+            // Show sad overlay briefly
+            const overlay = document.getElementById('sadOverlay');
+            document.getElementById('sadMessage').textContent = "YOU THINK YOU'RE NOT CUTE?!";
+            document.getElementById('sadSubtext').textContent = "This is SCIENTIFICALLY incorrect. Click to accept reality.";
+            overlay.style.display = 'flex';
+
+            overlay.onclick = function() {
+                overlay.style.display = 'none';
+                clearInterval(dramaticInterval);
+                btn.style.display = 'none';
+            };
+        }
+
+        let panicInterval = null;
+        function panicMode(btn) {
+            updateRejectionCounter();
+            document.getElementById('mainContainer').style.animation = 'shake 0.5s ease-in-out';
+
+            // Button goes absolutely insane
+            const panicTexts = ["😰", "ABORT ABORT", "I WAS KIDDING", "PLEASE NO", "💀", "AAAAA", "HELP", "🆘", "MAYDAY"];
+            btn.textContent = panicTexts[Math.floor(Math.random() * panicTexts.length)];
+
+            // Constant chaotic movement
+            const chaos = () => {
+                btn.style.position = 'relative';
+                btn.style.left = (Math.random() * 400 - 200) + 'px';
+                btn.style.top = (Math.random() * 200 - 100) + 'px';
+                btn.style.transform = `rotate(${Math.random() * 1440 - 720}deg) scale(${0.2 + Math.random() * 0.3})`;
+                btn.style.opacity = 0.2 + Math.random() * 0.5;
+                btn.textContent = panicTexts[Math.floor(Math.random() * panicTexts.length)];
+            };
+
+            chaos();
+            if (panicInterval) clearInterval(panicInterval);
+            panicInterval = setInterval(chaos, 50);
+
+            btn.onmouseleave = () => {
+                clearInterval(panicInterval);
+                panicInterval = null;
+            };
+
+            setTimeout(() => {
+                document.getElementById('mainContainer').style.animation = 'pulse-glow 2s ease-in-out infinite';
+            }, 500);
+        }
+
+        let ultimateEscapeCount = 0;
+        let ultimateInterval = null;
+        const noButtonTexts = [
+            "No",
+            "Wait what-",
+            "HEY STOP",
+            "I'M WARNING YOU",
+            "😰😰😰",
+            "LEAVE ME ALONE",
+            "*visible panic*",
+            "I NEED AN ADULT",
+            "THIS IS HARASSMENT",
+            "Fine... *becomes Yes*"
+        ];
+
+        function ultimateEscape(btn) {
+            updateRejectionCounter();
+            ultimateEscapeCount++;
+
+            // Update button text
+            btn.textContent = noButtonTexts[Math.min(ultimateEscapeCount, noButtonTexts.length - 1)];
+
+            // Make the Yes button MUCH bigger each time
+            const yesBtn = document.querySelector('.btn-mega-yes');
+            const currentSize = parseFloat(yesBtn.dataset.size) || 24;
+            yesBtn.style.fontSize = Math.min(currentSize + 5, 60) + 'px';
+            yesBtn.dataset.size = currentSize + 5;
+            yesBtn.style.padding = `${25 + ultimateEscapeCount * 3}px ${50 + ultimateEscapeCount * 5}px`;
+
+            // Clear any existing interval
+            if (ultimateInterval) clearInterval(ultimateInterval);
+
+            // MAXIMUM CHAOS - button is constantly moving
+            btn.style.transition = 'none';
+            btn.classList.add('terrified');
+
+            const absoluteChaos = () => {
+                // Random position across entire container
+                const x = (Math.random() * 500 - 250);
+                const y = (Math.random() * 300 - 150);
+                btn.style.position = 'relative';
+                btn.style.left = x + 'px';
+                btn.style.top = y + 'px';
+
+                // Shrink over time
+                const scale = Math.max(0.15, 1 - (ultimateEscapeCount * 0.12));
+                btn.style.transform = `rotate(${Math.random() * 1080}deg) scale(${scale})`;
+
+                // Fade over time
+                btn.style.opacity = Math.max(0.2, 1 - (ultimateEscapeCount * 0.1));
+            };
+
+            // Move CONSTANTLY - challenging but technically possible
+            const speed = Math.max(60, 150 - (ultimateEscapeCount * 10));
+            ultimateInterval = setInterval(absoluteChaos, speed);
+            absoluteChaos();
+
+            // Update subtitle with panic messages
+            const panicMessages = [
+                "The button is nervous 😅",
+                "The button is sweating profusely",
+                "The button is reconsidering life choices",
+                "The button is calling for backup",
+                "Button.exe has stopped responding",
+                "The button is having a breakdown",
+                "ERROR 404: Button dignity not found",
+                "The button has entered the shadow realm",
+                "The button is speed"
+            ];
+            document.getElementById('finalSubtitle').textContent = panicMessages[Math.min(ultimateEscapeCount - 1, panicMessages.length - 1)];
+
+            // After enough attempts, button gives up
+            if (ultimateEscapeCount >= 10) {
+                clearInterval(ultimateInterval);
+                btn.className = 'btn btn-yes';
+                btn.textContent = "OKAY FINE... YES 💕";
+                btn.style.position = 'relative';
+                btn.style.left = '0';
+                btn.style.top = '0';
+                btn.style.transform = 'scale(1)';
+                btn.style.opacity = '1';
+                btn.style.transition = 'all 0.3s ease';
+                btn.classList.remove('terrified');
+                btn.onclick = showFinalMessage;
+                btn.onmouseover = null;
+                document.getElementById('finalSubtitle').textContent = "The button has surrendered 🏳️";
+            }
+
+            // Stop chaos when mouse leaves
+            btn.onmouseleave = () => {
+                if (ultimateEscapeCount < 10) {
+                    // Button still tries to hide even when not hovering after enough attempts
+                    if (ultimateEscapeCount > 5) {
+                        // Keep running but slower
+                        clearInterval(ultimateInterval);
+                        ultimateInterval = setInterval(absoluteChaos, 200);
+                    } else {
+                        clearInterval(ultimateInterval);
+                    }
+                }
+            };
+        }
+
+        let noClickCount = 0;
+        function fakeClick() {
+            // They actually managed to click it?! IMPOSSIBLE
+            noClickCount++;
+            const overlay = document.getElementById('sadOverlay');
+
+            const funnyMessages = [
+                { msg: "WAIT WHAT?! You actually clicked it?! 😱", sub: "Let's pretend that didn't happen..." },
+                { msg: "Nope. That click didn't count. 🙅", sub: "Nice try though..." },
+                { msg: "ERROR: 'No' is not in the dictionary 📖", sub: "Only 'Yes' exists here..." },
+                { msg: "Nice try, but I don't accept 'No' 😤", sub: "Ask again..." },
+                { msg: "The audacity. THE AUDACITY. 😤", sub: "We're doing this until you say yes..." },
+                { msg: "I showed this to my mom and she's disappointed in you 😢", sub: "Try again..." },
+                { msg: "Fun fact: 'No' actually means 'Yes' in... uh... some language 🤔", sub: "So technically you said yes!" },
+                { msg: "Your click has been forwarded to the complaints department 📝", sub: "(The complaints department is a trash can)" },
+                { msg: "Okay wow, you're really committed to this 😐", sub: "But so am I..." },
+                { msg: "We can do this all day, Bubu 😏", sub: "I have mass snacks..." },
+                { msg: "This is attempt #" + noClickCount + ". I admire your persistence 🏆", sub: "But the answer is still gonna be yes..." },
+                { msg: "At this point you're just clicking No for fun aren't you? 🤨", sub: "I see you..." },
+                { msg: "Plot twist: every 'No' click donates $1 to my snack fund 🍕", sub: "Keep going..." },
+                { msg: "The 'No' button filed a restraining order against you 📄", sub: "But it was denied..." }
+            ];
+
+            const chosen = funnyMessages[Math.floor(Math.random() * funnyMessages.length)];
+            document.getElementById('sadMessage').textContent = chosen.msg;
+            document.getElementById('sadSubtext').textContent = chosen.sub;
+            overlay.style.display = 'flex';
+
+            // Clear any existing countdown
+            const existingCountdown = overlay.querySelector('.countdown-el');
+            if (existingCountdown) existingCountdown.remove();
+
+            // Show countdown
+            let countdown = 3;
+            const countdownEl = document.createElement('p');
+            countdownEl.className = 'countdown-el';
+            countdownEl.style.cssText = 'font-size: 40px; margin-top: 30px; color: #ff6b9d;';
+            countdownEl.textContent = countdown;
+            overlay.appendChild(countdownEl);
+
+            const countdownInterval = setInterval(() => {
+                countdown--;
+                if (countdown > 0) {
+                    countdownEl.textContent = countdown;
+                } else {
+                    countdownEl.textContent = "🔄";
+                    clearInterval(countdownInterval);
+
+                    // Hide overlay and reset the No button for another round
+                    setTimeout(() => {
+                        overlay.style.display = 'none';
+                        resetNoButton();
+                    }, 500);
+                }
+            }, 1000);
+        }
+
+        function resetNoButton() {
+            const btn = document.getElementById('noFinal');
+
+            // Reset button state - keep it prominent so she can keep trying!
+            btn.className = 'btn btn-no';
+            btn.style.position = 'relative';
+            btn.style.left = '0';
+            btn.style.top = '0';
+            btn.style.fontSize = '18px';
+            btn.style.padding = '15px 30px';
+            btn.style.opacity = '1';
+            btn.style.transform = 'scale(1)';
+            btn.style.transition = 'all 0.05s ease';
+
+            // Different text each round
+            const buttonTexts = [
+                "No 💔",
+                "Still no 😤",
+                "I said NO 😠",
+                "Nope! 🙅",
+                "Not happening 🚫",
+                "Try again buddy 😏",
+                "NO means NO... wait 🤔",
+                "*clicks defiantly* 💪"
+            ];
+            btn.textContent = buttonTexts[Math.min(noClickCount, buttonTexts.length - 1)];
+            btn.onclick = fakeClick;
+
+            // Update subtitle with persistence count
+            const persistenceMessages = [
+                "Round " + (noClickCount + 1) + "... FIGHT! 🥊",
+                "Attempt " + (noClickCount + 1) + ": Electric Boogaloo ⚡",
+                "The button respawned. It looks angry. 😠",
+                "You vs Button: " + noClickCount + " - 0 (Button is losing) 📊",
+                "The button is back and it's not happy 😤",
+                "Loading guilt trip " + (noClickCount + 1) + ".0... 💔",
+                "She's still trying?! Respect. 🫡",
+                "The button is questioning why it exists 🤔"
+            ];
+            document.getElementById('finalSubtitle').textContent = persistenceMessages[Math.floor(Math.random() * persistenceMessages.length)];
+
+            // Clear any running intervals
+            if (ultimateInterval) {
+                clearInterval(ultimateInterval);
+                ultimateInterval = null;
+            }
+        }
+
+        function showFinalMessage() {
+            document.getElementById('q5').classList.add('hidden');
+            document.getElementById('finalMessage').classList.remove('hidden');
+            document.getElementById('finalMessage').style.display = 'block';
+            document.getElementById('progress').style.width = '100%';
+            document.getElementById('rejectionCounter').style.display = 'none';
+
+            // Trigger heart explosion
+            createHeartExplosion();
+        }
+
+        function createHeartExplosion() {
+            const container = document.getElementById('heartExplosion');
+            const hearts = ['💕', '💖', '💗', '💓', '💝', '❤️', '🩷', '💘', '😍', '🥰'];
+
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'exploding-heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = Math.random() * 100 + '%';
+                    heart.style.fontSize = (20 + Math.random() * 40) + 'px';
+                    container.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 1500);
+                }, i * 30);
+            }
+        }
+
+    </script>
+</body>
+</html>
